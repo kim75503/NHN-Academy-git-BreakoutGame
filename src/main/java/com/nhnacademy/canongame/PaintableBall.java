@@ -42,7 +42,7 @@ public class PaintableBall extends Ball{
     
 
     public void draw(GraphicsContext gc) {
-        
+
     if (gc == null) {
         throw new IllegalArgumentException("GraphicsContext is null");
     }
@@ -57,6 +57,10 @@ public class PaintableBall extends Ball{
     gc.setStroke(Color.BLACK);
     gc.strokeOval(leftX, topY, diameter, diameter);
 }
+
+    Object isColliding(PaintableBall b2) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
 
 
 

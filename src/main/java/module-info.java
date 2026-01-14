@@ -9,4 +9,8 @@ module com.nhnacademy {
     opens com.nhnacademy to javafx.fxml;
 
     exports com.nhnacademy;
+
+     opens com.nhnacademy.demo to javafx.fxml;
+    exports com.nhnacademy.demo;
+   
 }

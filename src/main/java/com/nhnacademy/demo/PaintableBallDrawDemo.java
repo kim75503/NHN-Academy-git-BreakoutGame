@@ -1,4 +1,4 @@
-package com.nhnacademy;
+package com.nhnacademy.demo;
 
 import com.nhnacademy.canongame.PaintableBall;
 

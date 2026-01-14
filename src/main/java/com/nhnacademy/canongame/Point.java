@@ -29,4 +29,25 @@ public class Point {
 
         return Math.sqrt(xPoint*xPoint + yPoint*yPoint);
     }
+
+    public Point add(Vector2D vector){
+        if(vector == null){
+            throw new IllegalArgumentException();
+        }
+        double addX = this.getX() + vector.getX();
+        double addY = this.getY() + vector.getY();
+        return new Point(addX, addY);
+    }
+
+    public Vector2D subtract(Point other){
+
+        if(other == null){
+            throw new IllegalArgumentException();
+        }
+        double subX = this.getX() - other.getX();
+        double subY = this.getY() - other.getY();
+
+        return new Vector2D(subX, subY);
+    }
+
 }

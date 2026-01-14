@@ -19,6 +19,10 @@ public class BallTest {
             new Ball(new Point(10,10), 10);
         });
 
+        Ball ball = new Ball(new Point(100, 200), 30);
+        assertEquals(100, ball.getCenter().getX());
+        assertEquals(200, ball.getCenter().getY());
+        assertEquals(30, ball.getRadius());
     }
 
     @Test

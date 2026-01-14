@@ -44,4 +44,18 @@ public class Ball {
     public boolean contains(double  x, double y){
         return this.contains(new Point(x,y));
     }
+
+    public boolean isColliding(Ball other){
+        if(other == null){
+            return false;
+        }
+
+        if( this.getRadius() + other.getRadius() >= 
+        this.getCenter().distanceTo(other.getCenter())){
+            return true;   
+        }
+
+        return false;
+       
+    }
 }

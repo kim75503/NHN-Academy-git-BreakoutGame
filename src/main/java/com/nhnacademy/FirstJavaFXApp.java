@@ -1,5 +1,7 @@
 package com.nhnacademy;
 
+import com.nhnacademy.canongame.World;
+
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -15,6 +17,8 @@ public class FirstJavaFXApp extends Application {
         // 캔버스 생성
         Canvas canvas = new Canvas(800, 600);
         GraphicsContext gc = canvas.getGraphicsContext2D();
+
+        //World world = new World(800,600);
 
         // 원 그리기
         gc.setFill(Color.BLUE);
