@@ -73,10 +73,6 @@ public void addPowerUp(PowerUp powerUp) {
 }
 
 private void handleCollisions() {
-
-    /* =========================
-     * Ball ↔ Wall
-     * ========================= */
     for (Ball ball : balls) {
         for (UnbreakableBrick wall : walls) {
             if (ball.isColliding(wall)) {
@@ -86,9 +82,6 @@ private void handleCollisions() {
         }
     }
 
-    /* =========================
- * Ball ↔ Paddle (전용 반사)
- * ========================= */
 for (Ball ball : balls) {
     if (paddle != null && ball.isColliding(paddle)) {
 
@@ -97,10 +90,8 @@ for (Ball ball : balls) {
                 ? 250
                 : Math.sqrt(v.getX() * v.getX() + v.getY() * v.getY());
 
-        // 패들 전용 반사
         paddle.applyBounceToBall(ball, speed);
 
-        // 겹침 해소 (패들 위로 공을 올림)
         ball.moveTo(new Point(
                 ball.getCenter().getX(),
                 paddle.getBounds().getMinY() - ball.getRadius() - 1
@@ -108,10 +99,6 @@ for (Ball ball : balls) {
     }
 }
 
-
-    /* =========================
-     * Ball ↔ Brick
-     * ========================= */
     List<StaticObject> destroyedBricks = new ArrayList<>();
 
     for (Ball ball : balls) {
@@ -132,10 +119,6 @@ for (Ball ball : balls) {
     }
 
     bricks.removeAll(destroyedBricks);
-
-    /* =========================
-     * PowerUp ↔ Paddle
-     * ========================= */
     for (PowerUp p : powerUps) {
     if (!p.isCollected() && paddle != null && p.isColliding(paddle)) {
         p.handleCollision(paddle);   
@@ -166,13 +149,8 @@ private void handleBrickDestruction(StaticObject brick) {
 }
 
 private void cleanup() {
-
-    // 수집된 파워업 제거
     powerUps.removeIf(PowerUp::isCollected);
-
-    // 파괴된 공 제거
     balls.removeIf(Ball::isDestroyed);
-    // ✅ 파괴된 벽돌 제거 (폭발로 파괴된 것까지 포함)
     bricks.removeIf(b -> (b instanceof com.nhnacademy.canongame.breakoutgame.specialeffects.Breakable br)
                          && br.isDestroyed());
 }
@@ -192,12 +170,10 @@ private void cleanup() {
 private void applyPowerUp(PowerUp p) {
     switch (p.getType()) {
         case WIDER_PADDLE -> {
-            // Paddle에 setWidth 있어야 함
             paddle.setWidth(paddle.getWidth() * 1.3);
         }
 
         case MULTI_BALL -> {
-            // 공 2개 추가 생성 (현재 공 속도 기반으로 복제 추천)
             if (balls.isEmpty()) return;
             Ball base = balls.get(0);
 
@@ -230,8 +206,6 @@ private void applyPowerUp(PowerUp p) {
                 }
             }
         }
-
-        // 아직 미구현이면 일단 무시
         case LASER, STICKY_PADDLE -> { }
     }
 }
@@ -259,7 +233,7 @@ public void render(GraphicsContext gc) {
     }
 }
 public int getBallCount() { return balls.size(); }
-public int getLives() { return lives; } // (월드가 lives 들고 있으면)
+public int getLives() { return lives; }
 
 public Paddle getPaddle() {
     return paddle;
@@ -271,14 +245,12 @@ public void removeBallsOutOfBounds(double height) {
 
 public void resetBallAndPaddle(double worldWidth, double worldHeight) {
     if (paddle == null) return;
-    
+
     paddle.resetSize();
-    // 패들 위치 중앙으로
     double px = (worldWidth - paddle.getWidth()) / 2.0;
     double py = worldHeight - 60;
-    paddle.setPosition(new Point(px, py));   // Paddle에 setPosition 없으면 말해줘. 대체로 구현해줄게.
+    paddle.setPosition(new Point(px, py));  
 
-    // 공 1개만 다시 생성 (기존 공은 clear)
     balls.clear();
     Ball ball = new Ball(new Point(worldWidth / 2.0, py - 30), 10, Color.BLUE);
     ball.setVelocity(new Vector2D(180, -220));

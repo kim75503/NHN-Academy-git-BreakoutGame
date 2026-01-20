@@ -43,8 +43,7 @@ public class ExtendedCollisionHandler {
     }
 
     for (Ball ball : balls) {
-        if (!(ball instanceof MovableBall mb)) continue; // 움직이는 공만 처리
-
+        if (!(ball instanceof MovableBall mb)) continue; 
         double cx = mb.getCenter().getX();
         double cy = mb.getCenter().getY();
         double r  = mb.getRadius();
@@ -58,7 +57,7 @@ public class ExtendedCollisionHandler {
             double dx = cx - closestX;
             double dy = cy - closestY;
 
-            if (dx * dx + dy * dy >= r * r) continue; // 충돌 아님
+            if (dx * dx + dy * dy >= r * r) continue; 
 
             CollisionSide side = detectCollisionSide(closestX, closestY, box);
 
@@ -93,19 +92,16 @@ public class ExtendedCollisionHandler {
         throw new IllegalArgumentException("box is null");
     }
 
-    // 각 면까지의 거리
     double leftDist   = Math.abs(x - box.getMinX());
     double rightDist  = Math.abs(box.getMaxX() - x);
     double topDist    = Math.abs(y - box.getMinY());
     double bottomDist = Math.abs(box.getMaxY() - y);
 
-    // 가장 가까운 거리
     double min = Math.min(
                     Math.min(leftDist, rightDist),
                     Math.min(topDist, bottomDist)
                  );
 
-    // 코너 판정용 (최소 거리와 같은 면 개수)
     int count = 0;
     if (leftDist == min) count++;
     if (rightDist == min) count++;

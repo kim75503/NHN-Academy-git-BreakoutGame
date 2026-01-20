@@ -107,10 +107,10 @@ public class Ball implements Paintable, Movable, Collidable{
     @Override
     public Bounds getBounds() {
         return new RectangleBounds(
-        center.getX() - radius,   // minX
-        center.getY() - radius,   // minY
-        radius * 2,               // width
-        radius * 2                // height
+        center.getX() - radius,   
+        center.getY() - radius,   
+        radius * 2,               
+        radius * 2                
     );
 }
 
@@ -141,13 +141,12 @@ public void handleCollision(Collidable other) {
     Vector2D v = getVelocity();
     if (v == null) v = Vector2D.zero();
 
-    // 각 방향으로 얼마나 겹쳤는지(침투량) 계산
-    double overlapLeft   = a.getMaxX() - b.getMinX(); // 오른쪽이 왼쪽 벽을 침투
+    double overlapLeft   = a.getMaxX() - b.getMinX();
     double overlapRight  = b.getMaxX() - a.getMinX();
     double overlapTop    = a.getMaxY() - b.getMinY();
     double overlapBottom = b.getMaxY() - a.getMinY();
 
-    // 겹친 값들 중 최소를 찾아 그 축으로 튕기기
+
     double minOverlap = Math.min(Math.min(overlapLeft, overlapRight),
                                  Math.min(overlapTop, overlapBottom));
 
@@ -155,7 +154,7 @@ public void handleCollision(Collidable other) {
     double r = getRadius();
 
     if (minOverlap == overlapLeft) {
-        // 왼쪽 면에 부딪힘 -> x 반전 + 밖으로 밀기
+ 
         setVelocity(new Vector2D(-Math.abs(v.getX()), v.getY()));
         moveTo(new Point(b.getMinX() - r, c.getY()));
     } else if (minOverlap == overlapRight) {
@@ -164,14 +163,14 @@ public void handleCollision(Collidable other) {
     } else if (minOverlap == overlapTop) {
         setVelocity(new Vector2D(v.getX(), -Math.abs(v.getY())));
         moveTo(new Point(c.getX(), b.getMinY() - r));
-    } else { // overlapBottom
+    } else { 
         setVelocity(new Vector2D(v.getX(), Math.abs(v.getY())));
         moveTo(new Point(c.getX(), b.getMaxY() + r));
     }
 }
 
         case STOP -> setVelocity(Vector2D.zero());
-        case DESTROY -> this.destroyed = true;  // destroyed 필드 있을 때
+        case DESTROY -> this.destroyed = true;  
         case PASS, CUSTOM -> { }
     }
 }

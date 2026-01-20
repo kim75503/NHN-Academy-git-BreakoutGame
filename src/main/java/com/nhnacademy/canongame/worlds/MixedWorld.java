@@ -55,13 +55,11 @@ public class MixedWorld {
     public List<Box> getBoxes(){return new ArrayList<>(boxes);}
 
     public void update(double deltaTime) {
-    // Ball 업데이트 - instanceof 체크 필요
     for (Ball ball : balls) {
         if (ball instanceof MovableBall) {
             ((MovableBall) ball).move(deltaTime);
         }
     }
-    // Box 업데이트 - 또 다시 instanceof 체크
     for (Box box : boxes) {
         if (box instanceof MovableBox) {
             ((MovableBox) box).move(deltaTime);
