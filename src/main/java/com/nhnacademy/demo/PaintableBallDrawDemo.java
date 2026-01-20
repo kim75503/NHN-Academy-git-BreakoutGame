@@ -1,6 +1,6 @@
 package com.nhnacademy.demo;
 
-import com.nhnacademy.canongame.PaintableBall;
+import com.nhnacademy.canongame.balls.PaintableBall;
 
 import javafx.application.Application;
 import javafx.scene.Scene;

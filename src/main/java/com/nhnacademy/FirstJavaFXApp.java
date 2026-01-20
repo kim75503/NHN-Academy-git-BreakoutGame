@@ -1,6 +1,6 @@
 package com.nhnacademy;
 
-import com.nhnacademy.canongame.World;
+import com.nhnacademy.canongame.worlds.World;
 
 import javafx.application.Application;
 import javafx.scene.Scene;

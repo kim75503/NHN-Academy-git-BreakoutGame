@@ -2,11 +2,10 @@ package com.nhnacademy.demo;
 
 import java.util.Random;
 
-import com.nhnacademy.canongame.BoundedBall;
-import com.nhnacademy.canongame.BoundedWorld;
-import com.nhnacademy.canongame.MovableBall;
-import com.nhnacademy.canongame.Point;
-import com.nhnacademy.canongame.Vector2D;
+import com.nhnacademy.canongame.balls.BoundedBall;
+import com.nhnacademy.canongame.configuration.Point;
+import com.nhnacademy.canongame.configuration.Vector2D;
+import com.nhnacademy.canongame.worlds.BoundedWorld;
 
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;

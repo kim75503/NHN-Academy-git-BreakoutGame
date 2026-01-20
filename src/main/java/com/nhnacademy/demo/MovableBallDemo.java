@@ -1,8 +1,8 @@
 package com.nhnacademy.demo;
 
-import com.nhnacademy.canongame.Ball;
-import com.nhnacademy.canongame.MovableBall;
-import com.nhnacademy.canongame.World;
+import com.nhnacademy.canongame.balls.Ball;
+import com.nhnacademy.canongame.balls.MovableBall;
+import com.nhnacademy.canongame.worlds.World;
 
 import javafx.animation.AnimationTimer;
 import javafx.scene.Scene;

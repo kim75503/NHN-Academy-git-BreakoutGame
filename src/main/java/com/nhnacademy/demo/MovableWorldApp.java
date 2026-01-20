@@ -14,10 +14,10 @@ import javafx.stage.Stage;
 
 import java.util.Random;
 
-import com.nhnacademy.canongame.MovableBall;
-import com.nhnacademy.canongame.MovableWorld;
-import com.nhnacademy.canongame.Point;
-import com.nhnacademy.canongame.Vector2D;
+import com.nhnacademy.canongame.balls.MovableBall;
+import com.nhnacademy.canongame.configuration.Point;
+import com.nhnacademy.canongame.configuration.Vector2D;
+import com.nhnacademy.canongame.worlds.MovableWorld;
 
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;

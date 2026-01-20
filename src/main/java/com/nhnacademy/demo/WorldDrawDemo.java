@@ -2,8 +2,8 @@ package com.nhnacademy.demo;
 
 import java.util.Random;
 
-import com.nhnacademy.canongame.PaintableBall;
-import com.nhnacademy.canongame.World;
+import com.nhnacademy.canongame.balls.PaintableBall;
+import com.nhnacademy.canongame.worlds.World;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
